@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Mantan Tersayang</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            transition: background 0.3s;
+        }
+
+        .wrapper {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .gif {
+            height: auto;
+            width: 100%;
+            max-width: 250px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        /* Fallback untuk gambar yang gagal load */
+        .gif-error {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            width: 250px;
+            height: 250px;
+            margin: 20px auto;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 1.8em;
+            color: #764ba2;
+            margin: 15px 0;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        button {
+            width: 130px;
+            padding: 12px 0;
+            font-size: 1.1em;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .no-btn {
+            background: white;
+            color: #764ba2;
+            border: 2px solid #764ba2;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            background: #f3e8ff;
+        }
+
+        /* Halaman kedua (pesan untuk mantan) */
+        .container {
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-box {
+            display: inline-block;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Fallback kalau gambar gagal */
+        .image-box .emoji-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 15px 0;
+        }
+
+        .message {
+            font-size: 16px;
+            color: #444;
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f4ff;
+            border-radius: 20px;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .message p {
+            margin: 15px 0;
+        }
+
+        .signature {
+            font-style: italic;
+            color: #764ba2;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .next-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .next-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body id="app">
+    <!-- Halaman Pertanyaan -->
+    <div id="page1" class="wrapper">
+        <audio id="bgMusic" loop>
+            <source src="birthdaysong.mp3" type="audio/mpeg">
+        </audio>
+        
+        <h2>hai, mantan ku ❤️</h2>
+        <div class="subtitle">(iya kamu, yang dulu pernah jadi milikku)</div>
+        
+        <!-- Gambar dengan fallback manual -->
+        <div id="gifContainer" class="gif">
+            <img id="birthdayGif" src="Birthday.gif" alt="Birthday GIF" style="width:100%; border-radius:20px;" onerror="this.style.display='none'; document.getElementById('gifFallback').style.display='flex';">
+            <div id="gifFallback" style="display:none; width:250px; height:250px; background:linear-gradient(135deg, #667eea, #764ba2); border-radius:20px; align-items:center; justify-content:center; font-size:80px; margin:0 auto;">
+                🎂🎉
+            </div>
+        </div>
+        
+        <div class="btn-group">
+            <button class="yes-btn" id="yesButton">Baca Pesan</button>
+            <button class="no-btn" id="noButton">Skip</button>
+        </div>
+    </div>
+
+    <!-- Halaman Pesan untuk Mantan -->
+    <div id="page2" class="container hidden">
+        <div class="image-box" id="imageBox">
+            <img id="memoryImg" src="yes.jpeg" alt="Kenangan" onerror="this.style.display='none'; document.getElementById('emojiFallback').style.display='flex';">
+            <div id="emojiFallback" style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:70px; background:linear-gradient(135deg, #667eea, #764ba2); border-radius:50%;">
+                💜
+            </div>
+        </div>
+        <div class="title">terima kasih</div>
+        <div class="message">
+            <p>✨ <strong>buat mantanku tersayang</strong> ✨</p>
+            <p>walau cerita kita udah selesai,</p>
+            <p>aku tetap bersyukur pernah ketemu kamu.</p>
+            <p>kamu ngajarin aku banyak hal —</p>
+            <p>tentang jatuh cinta, tentang sakitnya kecewa,</p>
+            <p>dan tentang caranya ikhlas melepaskan.</p>
+            <p>───── ⋆⋅☆⋅⋆ ─────</p>
+            <p>di hari ulang tahunmu ini,</p>
+            <p>aku cuma mau bilang: <strong>makasih ya</strong>.</p>
+            <p>semoga kamu bahagia dengan jalanmu sekarang,</p>
+            <p>semoga kamu nemuin orang yang lebih tepat,</p>
+            <p>dan semoga semua mimpi-mimpimu tercapai.</p>
+            <p>───── ⋆⋅☆⋅⋆ ─────</p>
+            <p>aku nggak akan lupa kamu seutuhnya,</p>
+            <p>tapi aku juga nggak akan nyesek terus.</p>
+            <p>aku milih untuk <strong>berdamai</strong> dengan masa lalu.</p>
+            <p>kamu pantas bahagia, aku juga pantas bahagia.</p>
+            <p class="signature">— dari seseorang yang pernah sayang sama kamu</p>
+        </div>
+        <button class="next-button" id="returnButton">Kembali</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noButton');
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const yesBtn = document.getElementById('yesButton');
+        const returnBtn = document.getElementById('returnButton');
+        const audio = document.getElementById('bgMusic');
+
+        // Tombol Skip (No) kabur saat mouse mendekat
+        if (noBtn) {
+            noBtn.addEventListener('mouseover', () => {
+                const noBtnRect = noBtn.getBoundingClientRect();
+                const maxX = window.innerWidth - noBtnRect.width - 20;
+                const maxY = window.innerHeight - noBtnRect.height - 20;
+
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+                noBtn.style.zIndex = '999';
+            });
+        }
+
+        // Tombol Baca Pesan: pindah ke halaman pesan
+        if (yesBtn) {
+            yesBtn.addEventListener('click', () => {
+                page1.classList.add('hidden');
+                page2.classList.remove('hidden');
+                document.body.style.background = "linear-gradient(135deg, #667eea 0%, #764ba2 100%)";
+            });
+        }
+
+        // Tombol Kembali
+        if (returnBtn) {
+            returnBtn.addEventListener('click', () => {
+                page2.classList.add('hidden');
+                page1.classList.remove('hidden');
+                
+                // Reset posisi tombol Skip
+                if (noBtn) {
+                    noBtn.style.position = 'relative';
+                    noBtn.style.left = 'auto';
+                    noBtn.style.top = 'auto';
+                }
+            });
+        }
+
+        // Play audio (butuh interaksi user pertama kali)
+        document.body.addEventListener('click', function initAudio() {
+            if (audio && audio.paused) {
+                audio.play().catch(e => console.log('Audio need user interaction'));
+            }
+            document.body.removeEventListener('click', initAudio);
+        });
+    </script>
+</body>
+</html>
